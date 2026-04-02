@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rolls-Royce Motor Cars | Unrivalled Luxury</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">R O L L S - R O Y C E</div>
+        <div class="nav-links">
+            <a href="#models">Models</a>
+            <a href="#bespoke">Bespoke</a>
+            <a href="#ownership">Ownership</a>
+        </div>
+        <div class="nav-action">
+            <a href="#enquire" class="btn-outline">Enquire</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-bg" style="background-image: url('../images/hero.png');"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content fade-in">
+            <h2 class="hero-subtitle">M A S T E R P I E C E</h2>
+            <h1 class="hero-title">The Phantom<br>Redefined.</h1>
+            <p class="hero-desc">Experience the pinnacle of automotive engineering and uncompromising luxury.</p>
+            <a href="#discover" class="btn-primary">Discover Excellence</a>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="line"></div>
+        </div>
+    </header>
+
+    <!-- The Silhouette Section -->
+    <section id="models" class="reveal-section section-dark">
+        <div class="container split-layout">
+            <div class="split-text slide-up">
+                <h3 class="section-label">Aura of Presence</h3>
+                <h2 class="section-title">Command Every<br>Arrival.</h2>
+                <p class="section-text">A Rolls-Royce is designed not just to be seen, but to be felt. The dominating stance and silent approach announce a presence that leaves an indelible mark. Unmatched performance tailored with absolute poise.</p>
+                <a href="#explore" class="link-arrow">Explore the Collection <span>&#8594;</span></a>
+            </div>
+            <div class="split-image slide-left">
+                <img src="../images/silhouette.png" alt="Car Silhouette">
+            </div>
+        </div>
+    </section>
+
+    <!-- Bespoke Interior Section -->
+    <section id="bespoke" class="reveal-section section-light">
+        <div class="container split-layout reverse">
+            <div class="split-text slide-up">
+                <h3 class="section-label">Rolls-Royce Bespoke</h3>
+                <h2 class="section-title">A Symphony<br>of Detail.</h2>
+                <p class="section-text">Inside the cabin lies an experience tailored uniquely for you. From meticulous hand-stitched leathers to ambient starry heavens crafted into the roof, every element is a testament to extraordinary craftsmanship.</p>
+                <a href="#commission" class="link-arrow">Commission Yours <span>&#8594;</span></a>
+            </div>
+            <div class="split-image slide-right parallax-img-container">
+                <img class="parallax-img" src="../images/interior.png" alt="Luxury Interior">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <h2 class="footer-logo">R O L L S - R O Y C E</h2>
+            <p class="footer-motto">Inspiring Greatness.</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms & Conditions</a>
+                <a href="#">Cookie Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple scroll reveal animation logic
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.slide-up, .slide-left, .slide-right').forEach((el) => {
+            observer.observe(el);
+        });
+
+        // Basic Hero Parallax
+        window.addEventListener('scroll', () => {
+            const scroll = window.scrollY;
+            const heroBg = document.querySelector('.hero-bg');
+            if(heroBg) heroBg.style.transform = `scale(${1 + scroll * 0.0005}) translateY(${scroll * 0.3}px)`;
+        });
+    </script>
+</body>
+</html>
